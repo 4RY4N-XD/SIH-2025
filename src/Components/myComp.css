@@ -7,6 +7,46 @@ body {
   font-family: Arial, Helvetica, sans-serif, 'Poppins', 'Libre Baskerville', 'Sigmar';
 }
 
+.google-logo {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.btn-google {
+  background-color: #030a16;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-google:hover {
+  background-color: #357ae8;
+}
+
+.btn-manual {
+  margin-top: 30px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  background-color: #0a3d62;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-manual:hover {
+  background-color: #07407a;
+}
+
 .parent {
   display: flex;
   justify-content: center;
@@ -28,6 +68,7 @@ body {
   background-size: cover;
 }
 
+
 .Title {
   font-family: Poppins, sans-serif;
   font-weight: bolder;
@@ -41,6 +82,19 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.subTitle {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 500;
+  width: 495px;
+  height: 100px;
+  color: white;
+  font-size: 1.5rem;
+  letter-spacing: 0px;
+  line-height: normal;
+  position: absolute;
+  bottom: 10px;
 }
 
 .head {
@@ -77,7 +131,7 @@ body {
 .blur-box {
   width: 100%;
   /* make it responsive */
-  max-width: 573px;
+  max-width: 773px;
   height: 650px;
   background-color: rgba(217, 217, 217, 0.2);
   border-radius: 60px;
@@ -93,17 +147,45 @@ body {
   position: relative;
 }
 
+/* Dropdown container inside blur-box */
 .dropdownlist {
-  width: 40%;
-  margin-bottom: 20px;
-  margin-left: 30%;
-  justify-content: center;
-  align-items: center;
+  width: 70%;
+  margin: 0 auto 20px auto;
   text-align: center;
   font-size: 1.2rem;
   font-weight: 500;
   padding: 10px;
   border-radius: 10px;
+}
+
+.logo-image{
+  position: absolute;
+  top: 6px;
+  right: 50px;
+  width: 100px;
+  height: auto;
+}
+
+/* Actual dropdown element */
+.dropdownlist select {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Optional: Add hover effect */
+.dropdownlist select:hover {
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 .GoogleLoginText {

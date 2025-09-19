@@ -5,6 +5,7 @@ const IntakeReports = ({ addReport }) => {
     title: '',
     description: '',
     status: 'Pending',
+    image: null, // 🖼️ Add image field
   });
 
   const handleChange = (e) => {
@@ -12,10 +13,25 @@ const IntakeReports = ({ addReport }) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setFormData((prev) => ({ ...prev, image: file }));
+    }
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    addReport(formData); // ✅ Add new report to parent state
-    setFormData({ title: '', description: '', status: 'Pending' }); // Reset form
+
+    // You can send formData.image to backend or convert to base64 if needed
+    addReport(formData);
+
+    setFormData({
+      title: '',
+      description: '',
+      status: 'Pending',
+      image: null,
+    });
   };
 
   return (
@@ -48,18 +64,24 @@ const IntakeReports = ({ addReport }) => {
         </div>
 
         <div className="mb-3">
-          <label className="form-label">Status</label>
-          <select
-            className="form-select"
-            name="status"
-            value={formData.status}
-            onChange={handleChange}
-          >
-            <option>Pending</option>
-            <option>Approved</option>
-            <option>Rejected</option>
-          </select>
+          <label className="form-label">Upload Photo</label>
+          <input
+            type="file"
+            className="form-control"
+            accept="image/*"
+            onChange={handleImageChange}
+          />
         </div>
+
+        {formData.image && (
+          <div className="mb-3">
+            <img
+              src={URL.createObjectURL(formData.image)}
+              alt="Preview"
+              style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px' }}
+            />
+          </div>
+        )}
 
         <button type="submit" className="btn btn-primary w-100">
           Submit Report
